@@ -9,7 +9,7 @@
 
 Pass the origin, destination and travel dates to `scrape_flights`. Check the optional sort parameter before comparing the first results.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-kayak) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/kayak-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-kayak) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/kayak-scraper.md)
 
 ## Choose a function
 
@@ -31,6 +31,36 @@ poetry run python run.py scrape_flights '{"origin": "ORIGIN", "destination": "DE
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+This JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_flights`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "origin": {"type": ["string", "null"]},
+      "destination": {"type": ["string", "null"]},
+      "departure_date": {"type": ["string", "null"]},
+      "trip_type": {"type": ["string", "null"]},
+      "currency": {"type": ["string", "null"]},
+      "carrier": {"type": ["string", "null"]},
+      "departure_time": {"type": ["string", "null"]},
+      "arrival_time": {"type": ["string", "null"]},
+      "duration": {"type": ["string", "null"]},
+      "stops": {"type": ["string", "null"]},
+      "price": {"type": ["string", "null"]},
+      "provider_deal_count": {"type": ["integer", "null"]},
+      "captured_at": {"type": ["string", "null"]}
+    }
+  }
+}
+```
 
 ## Source
 
